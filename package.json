@@ -1,0 +1,31 @@
+{
+  "name": "youtube",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akshat-dev018/Youtube-Backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/akshat-dev018/Youtube-Backend/issues"
+  },
+  "homepage": "https://github.com/akshat-dev018/Youtube-Backend#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.4.0",
+    "cloudinary": "^2.12.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-fileupload": "^1.6.0",
+    "mongoose": "^9.13.6"
+  }
+}
