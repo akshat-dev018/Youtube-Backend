@@ -80,3 +80,57 @@ export const uploadVideo = async(req,res)=>{
         });
     }
 }
+
+export const updateVideo = async(req,res)=>{
+    try {
+        
+        const {title,description,category,tags} = req.body;
+
+        const videoId = req.params.id
+
+        let video = await videoModel.findById(videoId);
+
+        if(!video){
+            return res.status(404).json({
+                message:"video not found"
+            })
+        };
+
+        if(video.user_id.toString() !== req.user._id.toString()){
+            return res.status(404).json({error:"Unauthorized"})
+        }
+
+        if(req.files && req.files.thumbnail){
+            await cloudinary.uploader.destroy(video.thumbnailId);
+
+            const newThumbnailUrl = await cloudinary.uploader.upload(
+                req.files.thumbnail.tempFilePath,{
+                    folder:"thumbnail"
+                })
+
+                video.thumbnailUrl = newThumbnailUrl.secure_url;
+                video.thumbnailId = newThumbnailUrl.public_id;
+
+        }
+
+        // Update fields
+        video.title = title || video.title;
+        video.description = description ||  video.description ;
+        video.category = category || video.category;
+        video.tags = tags? tags.split(","): video.tags;
+
+        await video.save();
+
+        res.status(200).json({
+            message:"Video updated successfully",
+            video
+        });
+        
+    } catch (error) {
+        console.error("Signup error:", error.message);
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    
+    }
+}
