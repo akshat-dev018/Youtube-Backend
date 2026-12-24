@@ -1,0 +1,82 @@
+import mongoose from "mongoose";
+
+import cloudinary from "../config/cloudinary.js";
+import videoModel from "../models/video.model.js";
+
+export const uploadVideo = async(req,res)=>{
+
+    let videoUpload;
+    let thumbnailUpload;
+
+    try {
+        
+        const {title, description, category, tags} = req.body;
+
+        // Validate text fields
+        if (!title || !description || !category) {
+            return res.status(400).json({
+                message: "Title, description and category are required"
+            });
+        }
+
+        // Validate files
+        if(!req.files || !req.files.video || !req.files.thumbnail){
+            return res.status(400).json({
+                message:"Video and Thumbnail fields are required"
+            })
+        };
+
+        const video = req.files.video;
+        const thumbnail = req.files.thumbnail
+
+         videoUpload = await cloudinary.uploader.upload(video.tempFilePath,{
+            resource_type:"video",
+            folder:"videos"
+        });
+
+         thumbnailUpload = await cloudinary.uploader.upload(thumbnail.tempFilePath,{
+            folder:"thumbnails"
+        });
+
+        const newVideo = new videoModel({
+            _id: new mongoose.Types.ObjectId(),
+            title,
+            description,
+            user_id: req.user._id,
+            videoUrl: videoUpload.secure_url,
+            videoId: videoUpload.public_id,
+            thumbnailUrl: thumbnailUpload.secure_url,
+            thumbnailId: thumbnailUpload.public_id,
+            category,
+            tags: tags ? tags.split(",") : [],
+        });
+
+        await newVideo.save();
+
+       return res.status(201).json({
+            message:"Video uploaded successfully",
+            video:newVideo,
+        })
+
+    } catch (error) {
+        console.error("Upload error:", error.message);
+
+        // Cleanup partially uploaded Cloudinary assets
+        if(thumbnailUpload?.public_id){
+            await cloudinary.uploader.destroy(thumbnailUpload.public_id)
+            .catch(console.error);
+        }
+
+        if(videoUpload?.public_id){
+            await cloudinary.uploader.destroy(videoUpload.public_id,
+                { resource_type: "video" }
+            )
+            .catch(console.error);
+        }
+
+
+        return res.status(500).json({
+            message: "Video upload failed"
+        });
+    }
+}

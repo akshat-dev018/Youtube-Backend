@@ -106,7 +106,7 @@ export const login = async (req,res)=>{
 
 
     } catch (error) {
-        console.error("Signup error:", error.message);
+        console.error("Login error:", error.message);
 
         return res.status(500).json({
             message: "Internal server error"
