@@ -159,10 +159,9 @@ export const deleteVideo = async(req,res)=>{
       res.status(200).json({message:"video deleted successfully"})
 
   } catch (error) {
-    console.log(error);
-    res
-      .status(500)
-      .json({ error: "something went wrong", message: error.message });
+    console.log("deleteVideo error:",error);
+    res.status(500).json({
+         error: "something went wrong", message: error.message });
   }
 }
 
@@ -171,7 +170,7 @@ export const getAllVideos = async (req,res)=>{
     const videos = await videoModel.find().sort({createdAt:-1})
     res.status(200).json(videos)
   } catch (error) {
-    console.log(error);
+    console.log("getAllVideos error:",error);
     res.status(500).json({
          error: "something went wrong", message: error.message });
   }
@@ -182,10 +181,9 @@ export const myVideo = async(req,res)=>{
     const videos = await videoModel.find({user_id:req.user._id}).sort({createdAt:-1});
     res.status(200).json(videos)
   } catch (error) {
-    console.log(error);
-    res
-      .status(500)
-      .json({ error: "something went wrong", message: error.message });
+    console.log("myVideo error:", error);
+    res.status(500).json(
+        { error: "something went wrong", message: error.message });
   }
 }
 
@@ -194,7 +192,7 @@ export const videoByCategory = async(req,res)=>{
     const videos = await videoModel.find({ category: req.params.category }).sort({ createdAt: -1 });
     res.status(200).json(videos);
   } catch (error) {
-    console.error("Fetch Error:", error);
+    console.error("VideoByCategory Error:", error);
     res.status(500).json({ message: "Something went wrong" });
   }
 }
@@ -205,7 +203,7 @@ export const videoByTag = async (req,res)=>{
     const videos = await videoModel.find({ tags: tag }).sort({ createdAt: -1 });
     res.status(200).json(videos);
   } catch (error) {
-    console.error("Fetch Error:", error);
+    console.error("VideoByTag Error:", error);
     res.status(500).json({ message: "Something went wrong" });
   }
 };
@@ -229,7 +227,7 @@ export const videoById = async (req,res)=>{
         res.status(201).json(video);
 
     } catch (error) {
-        console.error("Fetch Error:", error);
+        console.error("VideoById Error:", error);
         res.status(500).json({ message: "Something went wrong" });
     }
 }
@@ -250,7 +248,25 @@ export const videoLike = async(req,res)=>{
         })
 
     } catch (error) {
-        console.error("Fetch Error:", error);
+        console.error("Liked Error:", error);
         res.status(500).json({ message: "Something went wrong" });
+    }
+}
+
+export const dislikedVideo = async (req,res)=>{
+    try {
+        
+        const {videoId} = req.body;
+
+        const video = await videoModel.findByIdAndUpdate(videoId,{
+            $addToSet:{disLikedBy:req.user._id},
+            $pull:{likedBy:req.user._id}
+        });
+
+        res.status(200).json({ message: "Disliked the video" });
+
+    } catch (error) {
+        console.error("Dislike Error:", error);
+        res.status(500).json({ error: "Something went wrong" });
     }
 }
