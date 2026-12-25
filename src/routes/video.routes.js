@@ -3,7 +3,7 @@ import express from "express";
 import {checkAuth} from "../middleware/auth.middleware.js"
 import { updateVideo, uploadVideo, deleteVideo, 
     getAllVideos, myVideo,videoByCategory,
-    videoByTag, videoById
+    videoByTag, videoById,videoLike
  } from "../controller/videoController.js";
 
 const router = express.Router();
@@ -23,5 +23,7 @@ router.get("/category/:category",videoByCategory);
 router.get("/tags/:tag",videoByTag);
 
 router.get("/:id",checkAuth,videoById);
+
+router.post("/like",checkAuth,videoLike)
 
 export default router;

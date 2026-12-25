@@ -233,3 +233,24 @@ export const videoById = async (req,res)=>{
         res.status(500).json({ message: "Something went wrong" });
     }
 }
+
+export const videoLike = async(req,res)=>{
+    try {
+        
+        const {videoId} = req.body;
+
+        const video = await videoModel.findByIdAndUpdate(videoId,{
+            $addToSet:{likedBy:req.user._id},
+            $pull:{disLikedBy:req.user._id}
+        });
+
+        return res.status(201).json({
+            message:"Liked the video",
+            video
+        })
+
+    } catch (error) {
+        console.error("Fetch Error:", error);
+        res.status(500).json({ message: "Something went wrong" });
+    }
+}
