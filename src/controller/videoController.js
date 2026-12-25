@@ -209,3 +209,27 @@ export const videoByTag = async (req,res)=>{
     res.status(500).json({ message: "Something went wrong" });
   }
 };
+
+export const videoById = async (req,res)=>{
+    try {
+        
+        const videoId = req.params.id;
+        const userId = req.body._id;
+
+        const video = await videoModel.findByIdAndUpdate(
+            videoId,
+            {
+                $addToSet:{viewedBy:userId},
+            },
+            {new:true} //return updated video document
+        );
+
+        if(!video) return res.status(404).json({error:"Video not found"});
+
+        res.status(201).json(video);
+
+    } catch (error) {
+        console.error("Fetch Error:", error);
+        res.status(500).json({ message: "Something went wrong" });
+    }
+}
