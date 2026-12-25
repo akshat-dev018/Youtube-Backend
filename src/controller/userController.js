@@ -112,4 +112,36 @@ export const login = async (req,res)=>{
             message: "Internal server error"
         });
     }
+};
+
+export const updateProfile = async(req,res)=>{
+    try {
+        
+        const {channelName,phone}= req.body;
+
+        let updatedData = {channelName,phone};
+
+        if(req.files && req.files.logoUrl){
+            const uploadImage = await cloudinary.uploader.upload(req.files.logoUrl.tempFilePath);
+
+            updatedData.logoUrl = uploadImage.secure_url;
+            updatedData.lodoId = uploadImage.public_id;
+        }
+
+        const updatedUser = await userModel.findByIdAndUpdate(req.user._id,
+            updatedData,{new:true}
+        )
+
+        res.status(200).json({
+            message:"Profile updated successfully",
+            updatedUser
+        })
+
+    } catch (error) {
+        console.error("updateProfile error:", error.message);
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
 }
