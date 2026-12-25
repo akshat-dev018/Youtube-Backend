@@ -165,3 +165,14 @@ export const deleteVideo = async(req,res)=>{
       .json({ error: "something went wrong", message: error.message });
   }
 }
+
+export const getAllVideos = async (req,res)=>{
+     try {
+    const videos = await videoModel.find().sort({createdAt:-1})
+    res.status(200).json(videos)
+  } catch (error) {
+    console.log(error);
+    res.status(500)json({
+         error: "something went wrong", message: error.message });
+  }
+}
