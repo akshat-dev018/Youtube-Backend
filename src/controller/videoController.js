@@ -198,3 +198,14 @@ export const videoByCategory = async(req,res)=>{
     res.status(500).json({ message: "Something went wrong" });
   }
 }
+
+export const videoByTag = async (req,res)=>{
+     try {
+    const tag = req.params.tag;
+    const videos = await Video.find({ tags: tag }).sort({ createdAt: -1 });
+    res.status(200).json(videos);
+  } catch (error) {
+    console.error("Fetch Error:", error);
+    res.status(500).json({ message: "Something went wrong" });
+  }
+};
