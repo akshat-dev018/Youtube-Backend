@@ -179,7 +179,7 @@ export const getAllVideos = async (req,res)=>{
 
 export const myVideo = async(req,res)=>{
      try {
-    const videos = await Video.find({user_id:req.user._id}).sort({createdAt:-1});
+    const videos = await videoModel.find({user_id:req.user._id}).sort({createdAt:-1});
     res.status(200).json(videos)
   } catch (error) {
     console.log(error);
@@ -191,7 +191,7 @@ export const myVideo = async(req,res)=>{
 
 export const videoByCategory = async(req,res)=>{
     try {
-    const videos = await Video.find({ category: req.params.category }).sort({ createdAt: -1 });
+    const videos = await videoModel.find({ category: req.params.category }).sort({ createdAt: -1 });
     res.status(200).json(videos);
   } catch (error) {
     console.error("Fetch Error:", error);
@@ -202,7 +202,7 @@ export const videoByCategory = async(req,res)=>{
 export const videoByTag = async (req,res)=>{
      try {
     const tag = req.params.tag;
-    const videos = await Video.find({ tags: tag }).sort({ createdAt: -1 });
+    const videos = await videoModel.find({ tags: tag }).sort({ createdAt: -1 });
     res.status(200).json(videos);
   } catch (error) {
     console.error("Fetch Error:", error);
