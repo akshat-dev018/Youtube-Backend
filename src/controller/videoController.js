@@ -172,7 +172,19 @@ export const getAllVideos = async (req,res)=>{
     res.status(200).json(videos)
   } catch (error) {
     console.log(error);
-    res.status(500)json({
+    res.status(500).json({
          error: "something went wrong", message: error.message });
+  }
+}
+
+export const myVideo = async(req,res)=>{
+     try {
+    const videos = await Video.find({user_id:req.user._id}).sort({createdAt:-1});
+    res.status(200).json(videos)
+  } catch (error) {
+    console.log(error);
+    res
+      .status(500)
+      .json({ error: "something went wrong", message: error.message });
   }
 }
