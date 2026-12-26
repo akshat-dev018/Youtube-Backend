@@ -1,5 +1,7 @@
 import express from "express";
-import { signup, login ,updateProfile } from "../controller/userController.js";
+import { signup, login ,updateProfile, 
+    subscribe 
+} from "../controller/userController.js";
 import { checkAuth } from "../middleware/auth.middleware.js";
 
 
@@ -9,6 +11,8 @@ router.post("/signup",signup);
 
 router.post("/login",login);
 
-router.put("/update-profile",checkAuth, updateProfile)
+router.put("/update-profile",checkAuth, updateProfile);
+
+router.post("/subscribe",checkAuth,subscribe)
 
 export default router

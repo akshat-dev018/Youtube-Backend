@@ -145,3 +145,67 @@ export const updateProfile = async(req,res)=>{
         });
     }
 }
+
+export const subscribe = async(req,res)=>{
+    try {
+
+        const { channelId } = req.body;
+        const userId = req.user._id;
+
+        // Prevent self-subscription
+        if (userId.toString() === channelId?.toString()) {
+            return res.status(400).json({
+                message: "You cannot subscribe to yourself"
+            });
+        }
+
+        // Check if channel exists
+        const channel = await userModel.findById(channelId);
+
+        if (!channel) {
+            return res.status(404).json({
+                message: "Channel not found"
+            });
+        }
+
+        // Add channel ID if not already subscribed
+        const result = await userModel.updateOne(
+            { _id: userId },
+            {
+                $addToSet: {
+                    subscribedChannels: channelId
+                }
+            }
+        );
+
+        // If new subscription
+        if (result.modifiedCount > 0) {
+
+            await userModel.updateOne(
+                { _id: channelId },
+                {
+                    $inc: {
+                        subscribers: 1
+                    }
+                }
+            );
+
+            return res.status(200).json({
+                message: "Subscribed successfully"
+            });
+        }
+
+        // Already subscribed
+        return res.status(200).json({
+            message: "You are already subscribed"
+        });
+
+    } catch (error) {
+
+        console.error("Subscribe error:", error.message);
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+};
