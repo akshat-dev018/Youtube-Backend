@@ -75,7 +75,7 @@ export const deleteComment = async(req,res)=>{
 
 }
 
-    export const updateComment = async(req,res)=>{
+export const updateComment = async(req,res)=>{
         try {
             
             const {commentId} = req.params;
@@ -120,4 +120,31 @@ export const deleteComment = async(req,res)=>{
             { error: "something went wrong", message: error.message });
         }
 
-    }
+}
+
+export const videoAllComment = async(req,res)=>{
+    try {
+
+        const {videoId} = req.params;
+
+        const video = await videoModel.findById(videoId);
+
+        if(!video){
+            return res.status(400).json({message:"Video not found"})
+        }
+
+        const comments = await commentModel.find({
+            video_id:videoId
+        })
+        .populate("user_id","channelName logoUrl")
+        .sort({createdAt:-1})
+
+        res.status(200).json({comments})
+
+    }  catch (error) {
+            console.log("videoAllComment error:", error);
+            res.status(500).json(
+            { error: "something went wrong", message: error.message });
+        }
+
+}
