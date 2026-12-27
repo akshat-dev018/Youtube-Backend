@@ -6,7 +6,7 @@ A full-stack video sharing platform built with **Node.js, Express 5, MongoDB (Mo
 
 ## Features
 
-### Backend (`/` — Express 5 + MongoDB + Cloudinary)
+### Backend (`backend/` — Express 5 + MongoDB + Cloudinary)
 - **Authentication & Channels**: Signup with channel logo upload (Cloudinary), JWT login (10-day tokens), password hashing with `bcrypt`, protected profile lookup (`/me`), profile update with old-logo cleanup, and atomic subscribe / unsubscribe endpoints.
 - **Video Management**: Multipart video + thumbnail uploads to Cloudinary with partial-upload rollback on failure, update metadata/thumbnail, delete video with Cloudinary & comment cascade cleanup, public feed, personal channel videos, case-insensitive category and tag filters, unique view tracking for signed-in users, and like/dislike toggles.
 - **Comments**: Create, list (populated with author avatar & channel name), edit, and delete comments with ownership checks.
@@ -36,28 +36,29 @@ A full-stack video sharing platform built with **Node.js, Express 5, MongoDB (Mo
 
 ```text
 Youtube-Backend/
-├── server.js                      # Backend entry point
-├── package.json                   # Backend dependencies & scripts
-├── .env.example                   # Backend environment variable template
-├── src/
-│   ├── app/app.js                 # Express app, CORS, middleware & route mounting
-│   ├── config/
-│   │   ├── cloudinary.js          # Cloudinary SDK configuration
-│   │   └── db.config.js           # MongoDB connection
-│   ├── middleware/
-│   │   └── auth.middleware.js     # checkAuth & optionalAuth JWT middleware
-│   ├── models/
-│   │   ├── user.model.js          # User / Channel schema
-│   │   ├── video.model.js         # Video schema with virtual likes/dislikes/views
-│   │   └── comments.model.js      # Comment schema
-│   ├── routes/
-│   │   ├── user.routes.js         # /api/v1/user routes
-│   │   ├── video.routes.js        # /api/v1/video routes
-│   │   └── comment.routes.js      # /api/v1/comment routes
-│   └── controller/
-│       ├── userController.js      # Auth, profile & subscribe/unsubscribe logic
-│       ├── videoController.js     # Video CRUD, filters, views & reactions
-│       └── commentController.js   # Comment CRUD logic
+├── backend/
+│   ├── server.js                  # Backend entry point
+│   ├── package.json               # Backend dependencies & scripts
+│   ├── .env.example               # Backend environment variable template
+│   └── src/
+│       ├── app/app.js             # Express app, CORS, middleware & route mounting
+│       ├── config/
+│       │   ├── cloudinary.js      # Cloudinary SDK configuration
+│       │   └── db.config.js       # MongoDB connection
+│       ├── middleware/
+│       │   └── auth.middleware.js # checkAuth & optionalAuth JWT middleware
+│       ├── models/
+│       │   ├── user.model.js      # User / Channel schema
+│       │   ├── video.model.js     # Video schema with virtual likes/dislikes/views
+│       │   └── comments.model.js  # Comment schema
+│       ├── routes/
+│       │   ├── user.routes.js     # /api/v1/user routes
+│       │   ├── video.routes.js    # /api/v1/video routes
+│       │   └── comment.routes.js  # /api/v1/comment routes
+│       └── controller/
+│           ├── userController.js  # Auth, profile & subscribe/unsubscribe logic
+│           ├── videoController.js # Video CRUD, filters, views & reactions
+│           └── commentController.js # Comment CRUD logic
 ├── postman/                       # Postman collection files
 └── frontend/
     ├── index.html
@@ -107,8 +108,9 @@ cd Youtube-Backend
 ```
 
 ### 2. Configure Backend Environment
-Copy `.env.example` to `.env` and fill in your credentials:
+Move into `backend/`, copy `.env.example` to `.env`, and fill in your credentials:
 ```bash
+cd backend
 cp .env.example .env
 ```
 
@@ -123,13 +125,14 @@ cp .env.example .env
 | `CLIENT_URL` | Allowed CORS origin(s), comma-separated | `http://localhost:5173` |
 
 ### 3. Install & Start Backend
+From the `backend/` folder:
 ```bash
 npm install
 npm run dev       # Development with nodemon
 # or
 npm start         # Production (node server.js)
 ```
-The API will run at `http://localhost:5001` (or whatever `PORT` is set in `.env`).
+The API will run at `http://localhost:5001` (or whatever `PORT` is set in `backend/.env`).
 
 ### 4. Configure, Install & Start Frontend
 In a second terminal:
