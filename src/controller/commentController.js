@@ -74,3 +74,50 @@ export const deleteComment = async(req,res)=>{
       }
 
 }
+
+    export const updateComment = async(req,res)=>{
+        try {
+            
+            const {commentId} = req.params;
+
+            const {commentText} = req.body;
+
+            if (!commentText?.trim()) {
+                return res.status(400).json({
+                message: "Comment text is required"
+                }); 
+            }
+
+
+            const comment = await commentModel.findById(commentId);
+
+            if(!comment){
+                return res.status(400).json({message:"Comment not found"})
+            }
+
+            if(comment.user_id.toString() !== req.user._id.toString()){
+                return res.status(400).json({
+                    message: "Unauthorized to update the comment"
+                })
+            }
+
+
+           const updateComment = await commentModel.findByIdAndUpdate(commentId,{
+                commentText: commentText.trim()
+            },{
+                new:true,
+                runValidators:true
+            });
+
+            return res.status(200).json({
+                message:"comment updated successfully",
+                comment:updateComment
+            })
+
+        }  catch (error) {
+            console.log("updateComment error:", error);
+            res.status(500).json(
+            { error: "something went wrong", message: error.message });
+        }
+
+    }
