@@ -1,6 +1,6 @@
 import express from "express";
 
-import {checkAuth} from "../middleware/auth.middleware.js"
+import {checkAuth, optionalAuth} from "../middleware/auth.middleware.js"
 import { updateVideo, uploadVideo, deleteVideo, 
     getAllVideos, myVideo,videoByCategory,
     videoByTag, videoById,videoLike,dislikedVideo
@@ -22,10 +22,10 @@ router.get("/category/:category",videoByCategory);
 
 router.get("/tags/:tag",videoByTag);
 
-router.get("/:id",checkAuth,videoById);
+router.get("/:id",optionalAuth,videoById);
 
 router.post("/like",checkAuth,videoLike);
 
-router.post("disliked",checkAuth,dislikedVideo);
+router.post("/disliked",checkAuth,dislikedVideo);
 
 export default router;

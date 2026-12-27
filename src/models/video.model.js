@@ -23,6 +23,11 @@ const videoSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    videoId: {
+      type: String,
+      required: true,
+      trim: true,
+    },
     thumbnailUrl: {
       type: String,
       required: true,
@@ -64,8 +69,12 @@ videoSchema.virtual("views").get(function () {
   return this.viewedBy.length;
 });
 
-// Ensure virtual fields are included in JSON output
+// Ensure virtual fields are included in JSON and object output
 videoSchema.set("toJSON", {
+  virtuals: true,
+});
+
+videoSchema.set("toObject", {
   virtuals: true,
 });
 
