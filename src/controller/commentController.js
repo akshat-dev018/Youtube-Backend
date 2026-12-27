@@ -43,3 +43,34 @@ export const newComment = async(req,res)=>{
       }
 
 }
+
+export const deleteComment = async(req,res)=>{
+    try {
+        
+        const {commentId} = req.params;
+
+        const comment = await commentModel.findById(commentId);
+
+        if(!comment){
+            return res.status(400).json({message:"Comment not found"})
+        }
+
+        if(comment.user_id.toString() !== req.user._id){
+            return res.status(400).json({
+                message: "Unauthorized to delete the comment"
+            })
+        }
+        
+        await commentModel.findByIdAndDelete(commentId);
+
+        return res.status(200).json({
+            message:"Comment deleted successfully"
+        })
+
+    } catch (error) {
+        console.log("deleteComment error:", error);
+        res.status(500).json(
+        { error: "something went wrong", message: error.message });
+      }
+
+}
