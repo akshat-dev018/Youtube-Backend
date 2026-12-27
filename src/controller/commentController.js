@@ -122,7 +122,7 @@ export const updateComment = async(req,res)=>{
 
 }
 
-export const videoAllComment = async(req,res)=>{
+export const videoAllComments = async(req,res)=>{
     try {
 
         const {videoId} = req.params;
